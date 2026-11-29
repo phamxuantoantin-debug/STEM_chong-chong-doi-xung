@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học Liệu Số STEM Toán 6 - Chong Chóng Đối Xứng (Lớp 6C)</title>
+<style>
+  :root {
+    --teal-dark: #004d40;
+    --teal-main: #00695c;
+    --teal-mid: #0d9488;
+    --teal-light: #e0f2f1;
+    --amber: #f59e0b;
+    --amber-dark: #b45309;
+    --navy: #0f172a;
+    --slate: #334155;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 15% 15%, #ffffff 0%, #e6f7f5 55%, #ccf2ee 100%);
+    color: var(--navy);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    background: var(--teal-dark);
+    color: #ffffff;
+    padding: 22px 28px;
+    border-bottom: 4px solid var(--amber);
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .school-tag {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #a7f3d0;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: clamp(22px, 2.8vw, 34px);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .sub-title {
+    font-size: 16px;
+    color: #fef3c7;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .badge {
+    background: #fef3c7;
+    color: var(--amber-dark);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .main {
+    flex: 1;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 24px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 2.5px solid var(--teal-mid);
+    border-radius: 20px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 10px 24px rgba(0, 77, 64, 0.08);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(0, 77, 64, 0.13);
+  }
+
+  .step-pill {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    border: 1.5px solid var(--teal-mid);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--slate);
+  }
+
+  .open-btn {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    background: var(--teal-main);
+    color: #ffffff;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    border: 2px solid var(--teal-dark);
+    transition: background 0.15s ease;
+  }
+
+  .open-btn:hover {
+    background: var(--teal-dark);
+  }
+
+  .open-btn.amber-btn {
+    background: #b45309;
+    border-color: #78350f;
+  }
+
+  .open-btn.amber-btn:hover {
+    background: #92400e;
+  }
+
+  .note-box {
+    background: rgba(255, 255, 255, 0.95);
+    border-left: 6px solid var(--teal-main);
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--slate);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  }
+
+  .note-box b {
+    color: var(--teal-dark);
+  }
+
+  .footer {
+    text-align: center;
+    padding: 14px 20px 22px;
+    font-size: 14px;
+    color: var(--slate);
+  }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <div class="school-tag">TRƯỜNG TH-THCS CÁT LÁI • MÔN TOÁN LỚP 6</div>
+        <h1>CHONG CHÓNG ĐỐI XỨNG – VŨ ĐIỆU CỦA GIÓ</h1>
+        <div class="sub-title">Cổng học liệu số tương tác • Phép quay 180° và tâm đối xứng O</div>
+      </div>
+      <div class="badge">LỚP 6C • GV: PHẠM THỊ XUÂN</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="grid">
+      <article class="card">
+        <div>
+          <span class="step-pill">HỌC LIỆU 1 • KHÁM PHÁ KIẾN THỨC</span>
+          <h2 class="card-title">Mô phỏng chong chóng 4 &amp; 8 cánh</h2>
+          <p class="card-desc">
+            Thao tác quay nửa vòng <b>180°</b> quanh tâm <b>O</b> và kiểm tra các cặp cánh đối xứng trên tivi tương tác ở hoạt động khám phá kiến thức nền.
+          </p>
+        </div>
+        <a class="open-btn" href="./mo_phong_chong_chong.html">Mở mô phỏng chong chóng</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="step-pill">HỌC LIỆU 2 • BÁO CÁO SẢN PHẨM</span>
+          <h2 class="card-title">Phông nền &amp; đếm giờ báo cáo nhóm</h2>
+          <p class="card-desc">
+            Giao diện phông nền trình chiếu tích hợp bộ đếm thời gian hỗ trợ các nhóm báo cáo sản phẩm chong chóng và phân tích tâm đối xứng tại lớp.
+          </p>
+        </div>
+        <a class="open-btn" href="./bao_cao_san_pham.html">Mở giao diện báo cáo</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="step-pill">HỌC LIỆU 3 • MỞ RỘNG CÙNG PHỤ HUYNH</span>
+          <h2 class="card-title">Kiểm chứng tâm đối xứng vật thể thực tế</h2>
+          <p class="card-desc">
+            Học sinh cùng phụ huynh chụp/chọn ảnh vật thể thực tế, đặt tâm <b>O</b>, quay thử <b>180°</b>, rút kết luận và đối chiếu thêm với công cụ AI.
+          </p>
+        </div>
+        <a class="open-btn amber-btn" href="./kiem_chung_tam_doi_xung.html">Mở trang kiểm chứng</a>
+      </article>
+    </section>
+
+    <div class="note-box">
+      <b>Mẹo trình chiếu toàn màn hình:</b> Nhấn <b>Control + Command + F</b> trên MacBook (hoặc <b>Fn + F11</b> / <b>F11</b> trên máy tính) để mở toàn màn hình trên tivi tương tác hoặc trình duyệt cho gọn mắt, rõ chữ.
+    </div>
+  </main>
+
+  <footer class="footer">
+    Học liệu số phục vụ chủ đề dạy học STEM Toán 6 – Năm học 2026–2027
+  </footer>
+</body>
+</html>
