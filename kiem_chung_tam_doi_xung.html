@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm Chứng Tâm Đối Xứng Vật Thể Thực Tế - Lớp 6C</title>
+<style>
+  :root {
+    --teal-dark: #004d40;
+    --teal-main: #00695c;
+    --teal-mid: #0d9488;
+    --teal-light: #e0f2f1;
+    --amber: #f59e0b;
+    --amber-dark: #b45309;
+    --rose: #e11d48;
+    --emerald: #059669;
+    --sky: #0284c7;
+    --navy: #0f172a;
+    --slate: #334155;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 15% 15%, #ffffff 0%, #e6f7f5 55%, #ccf2ee 100%);
+    color: var(--navy);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top-bar {
+    background: var(--teal-dark);
+    color: #ffffff;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .top-title {
+    font-size: clamp(20px, 2.2vw, 32px);
+    font-weight: 800;
+  }
+
+  .top-pill {
+    background: #fef3c7;
+    color: var(--amber-dark);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: clamp(15px, 1.4vw, 20px);
+    font-weight: 800;
+  }
+
+  .workspace {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 20px;
+    padding: 18px 28px 24px;
+    max-width: 1620px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 960px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stage-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 3px solid var(--teal-mid);
+    border-radius: 20px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 10px 24px rgba(0, 77, 64, 0.08);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn {
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--teal-mid);
+    background: #ffffff;
+    color: var(--teal-dark);
+    font-size: clamp(14px, 1.2vw, 18px);
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .btn:hover {
+    background: var(--teal-light);
+  }
+
+  .btn.active, .btn.primary {
+    background: var(--teal-main);
+    color: #ffffff;
+    border-color: var(--teal-dark);
+  }
+
+  .btn.sky-btn {
+    background: #e0f2fe;
+    border-color: var(--sky);
+    color: #0369a1;
+  }
+
+  .btn.sky-btn.active {
+    background: var(--sky);
+    color: #ffffff;
+  }
+
+  .btn.amber {
+    background: #fef3c7;
+    border-color: var(--amber);
+    color: var(--amber-dark);
+  }
+
+  .btn.amber.active {
+    background: var(--amber);
+    color: #ffffff;
+  }
+
+  .file-btn-wrap {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .file-btn-wrap input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .canvas-frame {
+    position: relative;
+    flex: 1;
+    min-height: 360px;
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #cameraVideo {
+    max-width: 100%;
+    max-height: 430px;
+    border-radius: 10px;
+    display: none;
+    background: #0f172a;
+  }
+
+  #photoCanvas {
+    max-width: 100%;
+    max-height: 430px;
+    border-radius: 10px;
+    cursor: crosshair;
+    touch-action: none;
+    display: none;
+  }
+
+  .capture-overlay {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    gap: 10px;
+    z-index: 5;
+  }
+
+  .empty-hint {
+    text-align: center;
+    padding: 24px;
+    color: var(--slate);
+    font-size: clamp(17px, 1.45vw, 22px);
+    line-height: 1.55;
+  }
+
+  .status-msg {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--amber-dark);
+    min-height: 20px;
+  }
+
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .info-box {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 18px;
+    padding: 15px 18px;
+    border-left: 7px solid var(--teal-main);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .info-box.amber { border-left-color: var(--amber); }
+  .info-box.sky { border-left-color: var(--sky); }
+
+  .box-title {
+    font-size: clamp(17px, 1.45vw, 22px);
+    font-weight: 800;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+  }
+
+  .info-box.amber .box-title { color: var(--amber-dark); }
+  .info-box.sky .box-title { color: #0369a1; }
+
+  .step-list {
+    padding-left: 20px;
+    font-size: clamp(15px, 1.3vw, 19px);
+    line-height: 1.45;
+    color: var(--slate);
+  }
+
+  .step-list li {
+    margin-bottom: 5px;
+  }
+
+  .slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--teal-main);
+    height: 10px;
+    cursor: pointer;
+  }
+
+  /* Conclusion Panel */
+  .verdict-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .v-btn {
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: clamp(15px, 1.25vw, 18px);
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.16s ease;
+  }
+
+  .v-btn.yes:hover, .v-btn.yes.chosen {
+    background: #dcfce7;
+    border-color: var(--emerald);
+    color: #065f46;
+  }
+
+  .v-btn.no:hover, .v-btn.no.chosen {
+    background: #ffe4e6;
+    border-color: var(--rose);
+    color: #9f1239;
+  }
+
+  .conclusion-card {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    font-size: clamp(15px, 1.28vw, 19px);
+    line-height: 1.45;
+    color: var(--navy);
+  }
+
+  .conclusion-card.has-sym {
+    background: #ecfdf5;
+    border-color: var(--emerald);
+    color: #064e3b;
+  }
+
+  .conclusion-card.no-sym {
+    background: #fff1f2;
+    border-color: var(--rose);
+    color: #881337;
+  }
+
+  .meter-bar {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 6px 0;
+  }
+
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--amber), var(--emerald));
+    transition: width 0.3s ease;
+  }
+
+  .ai-note {
+    font-size: clamp(14px, 1.2vw, 17px);
+    line-height: 1.45;
+    color: var(--slate);
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-title">KIỂM CHỨNG TÂM ĐỐI XỨNG CỦA VẬT THỂ THỰC TẾ</div>
+    <div class="top-pill">MỞ RỘNG CÙNG PHỤ HUYNH • LỚP 6C</div>
+  </div>
+
+  <div class="workspace">
+    <div class="stage-card">
+      <div class="toolbar">
+        <button class="btn sky-btn" id="camBtn" onclick="startCamera()">🎥 Bật camera vật thể</button>
+        <div class="file-btn-wrap">
+          <span class="btn primary" style="display:inline-block; pointer-events:none;">📷 Chọn ảnh có sẵn</span>
+          <input type="file" id="fileInput" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp" title="Chọn ảnh từ máy">
+        </div>
+        <button class="btn amber" id="setCenterBtn" onclick="toggleCenterMode()">📍 Đặt tâm O</button>
+        <button class="btn" id="rot180Btn" onclick="toggle180()">↻ Quay 180° quanh O</button>
+        <button class="btn" onclick="clearAll()">↺ Làm lại</button>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+
+      <div class="canvas-frame" id="canvasFrame">
+        <div class="empty-hint" id="emptyHint">
+          <b>Chưa có ảnh hoặc camera vật thể</b><br>
+          Nhấn <b>Bật camera vật thể</b> để soi trực tiếp vật thể (chong chóng, bông hoa, bánh xe, biển báo...) rồi <b>Chụp ảnh</b>, hoặc nhấn <b>Chọn ảnh có sẵn</b>.<br>
+          Sau đó nhấn <b>Đặt tâm O</b> và chạm vào tâm trên ảnh để kiểm chứng quay <b>180°</b>!
+        </div>
+        <video id="cameraVideo" autoplay playsinline></video>
+        <canvas id="photoCanvas"></canvas>
+        <div class="capture-overlay" id="captureOverlay">
+          <button class="btn primary" onclick="captureFromCamera()">📸 Chụp ảnh để kiểm chứng</button>
+          <button class="btn" onclick="stopCamera()">✕ Tắt camera</button>
+        </div>
+      </div>
+
+      <div class="slider-wrap" id="sliderBar" style="display:none;">
+        <span>0°</span>
+        <input type="range" id="degSlider" min="0" max="360" value="0" oninput="setAngle(this.value)">
+        <span>360°</span>
+        <span id="degText" style="min-width:64px; text-align:right; color:var(--teal-dark);">0°</span>
+      </div>
+    </div>
+
+    <div class="side-col">
+      <div class="info-box amber">
+        <div class="box-title">1. Kết luận sau khi quay nửa vòng (180°)</div>
+        <div class="ai-note" id="autoHintText">
+          Hãy tải ảnh vật thể, đặt tâm <b>O</b> và nhấn <b>Quay 180° quanh O</b> để quan sát độ chồng khít.
+        </div>
+        <div id="meterWrap" style="display:none; margin-top:6px;">
+          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;">
+            <span>Độ tương đồng tham khảo quanh tâm O:</span>
+            <span id="scoreLabel">--%</span>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+        </div>
+
+        <div class="verdict-actions">
+          <button class="v-btn yes" id="btnYes" onclick="chooseVerdict(true)">✅ Trùng khít (Có tâm O)</button>
+          <button class="v-btn no" id="btnNo" onclick="chooseVerdict(false)">❌ Lệch nhau (Không có)</button>
+        </div>
+
+        <div class="conclusion-card" id="conclusionBox">
+          <b>Kết luận của em:</b> Chưa chọn kết luận. Sau khi xoay <b>180°</b>, em hãy đối chiếu hình quay với hình mờ ban đầu và chọn nút kết luận ở trên!
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="box-title">2. Các bước thực hiện</div>
+        <ol class="step-list">
+          <li>Chụp vật thể theo góc nhìn <b>thẳng vuông góc</b> (tránh chụp nghiêng).</li>
+          <li>Nhấn <b>Đặt tâm O</b> rồi chạm đúng điểm chính giữa của vật thể trên ảnh.</li>
+          <li>Nhấn <b>Quay 180° quanh O</b> và bấm chọn <b>Kết luận</b> phù hợp.</li>
+        </ol>
+      </div>
+
+      <div class="info-box sky">
+        <div class="box-title">3. Đối chiếu thêm với công cụ AI</div>
+        <div class="ai-note">
+          Phụ huynh và học sinh có thể gửi ảnh vừa chụp cho trợ lý AI / Google Lens với câu hỏi: <i>"Vật thể trong ảnh này có tâm đối xứng không, tâm đối xứng nằm ở đâu?"</i> để đối chiếu với kết luận vừa rút ra.
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const video = document.getElementById('cameraVideo');
+  const canvas = document.getElementById('photoCanvas');
+  const ctx = canvas.getContext('2d');
+  const statusMsg = document.getElementById('statusMsg');
+
+  let stream = null;
+  let img = null;
+  let centerPt = null;
+  let placingCenter = false;
+  let angleDeg = 0;
+
+  async function startCamera() {
+    statusMsg.textContent = '';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      statusMsg.textContent = 'Trình duyệt hoặc môi trường hiện tại không hỗ trợ camera trực tiếp; cô/em hãy dùng "Chọn ảnh có sẵn".';
+      return;
+    }
+    try {
+      stopImageView();
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' } },
+        audio: false
+      });
+      video.srcObject = stream;
+      document.getElementById('emptyHint').style.display = 'none';
+      video.style.display = 'block';
+      document.getElementById('captureOverlay').style.display = 'flex';
+      document.getElementById('camBtn').classList.add('active');
+    } catch (err) {
+      statusMsg.textContent = 'Không mở được camera (hãy kiểm tra quyền truy cập camera hoặc dùng "Chọn ảnh có sẵn").';
+    }
+  }
+
+  function stopCamera() {
+    if (stream) {
+      stream.getTracks().forEach(t => t.stop());
+      stream = null;
+    }
+    video.srcObject = null;
+    video.style.display = 'none';
+    document.getElementById('captureOverlay').style.display = 'none';
+    document.getElementById('camBtn').classList.remove('active');
+    if (!img) {
+      document.getElementById('emptyHint').style.display = 'block';
+    }
+  }
+
+  function captureFromCamera() {
+    if (!video.videoWidth || !video.videoHeight) return;
+    const snapCanvas = document.createElement('canvas');
+    snapCanvas.width = video.videoWidth;
+    snapCanvas.height = video.videoHeight;
+    snapCanvas.getContext('2d').drawImage(video, 0, 0);
+    stopCamera();
+
+    const image = new Image();
+    image.onload = function() {
+      applyLoadedImage(image);
+    };
+    image.src = snapCanvas.toDataURL('image/png');
+  }
+
+  const fileInputEl = document.getElementById('fileInput');
+  const canvasFrame = document.getElementById('canvasFrame');
+
+  function handleSelectedFile(file) {
+    if (!file) return;
+    statusMsg.textContent = 'Đang tải ảnh: ' + file.name + '...';
+    stopCamera();
+    readAsDataUrlFallback(file);
+  }
+
+  fileInputEl.addEventListener('change', function(e) {
+    const file = e.target.files && e.target.files[0];
+    handleSelectedFile(file);
+  });
+
+  // Also support drag-and-drop image directly onto the frame
+  canvasFrame.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    canvasFrame.style.borderColor = '#00695c';
+    canvasFrame.style.background = '#e0f2f1';
+  });
+  canvasFrame.addEventListener('dragleave', function() {
+    canvasFrame.style.borderColor = '#94a3b8';
+    canvasFrame.style.background = '#f8fafc';
+  });
+  canvasFrame.addEventListener('drop', function(e) {
+    e.preventDefault();
+    canvasFrame.style.borderColor = '#94a3b8';
+    canvasFrame.style.background = '#f8fafc';
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) handleSelectedFile(file);
+  });
+
+  function readAsDataUrlFallback(file) {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const image = new Image();
+      image.onload = function() {
+        statusMsg.textContent = '';
+        applyLoadedImage(image);
+      };
+      image.onerror = function() {
+        statusMsg.textContent = 'Không đọc được định dạng ảnh này (nếu là ảnh HEIC trên iPhone, hãy chọn ảnh JPG hoặc PNG).';
+      };
+      image.src = ev.target.result;
+    };
+    reader.onerror = function() {
+      statusMsg.textContent = 'Lỗi đọc tệp ảnh từ thiết bị.';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function applyLoadedImage(image) {
+    img = image;
+    const maxW = 720;
+    const maxH = 420;
+    let w = image.width;
+    let h = image.height;
+    const scale = Math.min(maxW / w, maxH / h, 1);
+    w = Math.round(w * scale);
+    h = Math.round(h * scale);
+    canvas.width = w;
+    canvas.height = h;
+    centerPt = { x: Math.round(w / 2), y: Math.round(h / 2) };
+    angleDeg = 0;
+    document.getElementById('degSlider').value = 0;
+    document.getElementById('degText').textContent = '0°';
+    document.getElementById('emptyHint').style.display = 'none';
+    canvas.style.display = 'block';
+    document.getElementById('sliderBar').style.display = 'flex';
+    resetConclusionUI();
+    drawScene();
+  }
+
+  function toggleCenterMode() {
+    if (!img) return;
+    placingCenter = !placingCenter;
+    document.getElementById('setCenterBtn').classList.toggle('active', placingCenter);
+    statusMsg.textContent = placingCenter ? 'Hãy chạm vào điểm tâm O dự kiến trên ảnh.' : '';
+  }
+
+  canvas.addEventListener('pointerdown', function(e) {
+    if (!img || !placingCenter) return;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    centerPt = {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY
+    };
+    placingCenter = false;
+    statusMsg.textContent = '';
+    document.getElementById('setCenterBtn').classList.remove('active');
+    resetConclusionUI();
+    drawScene();
+  });
+
+  function toggle180() {
+    if (!img) return;
+    angleDeg = (angleDeg === 180) ? 0 : 180;
+    document.getElementById('degSlider').value = angleDeg;
+    document.getElementById('degText').textContent = `${angleDeg}°`;
+    document.getElementById('rot180Btn').classList.toggle('active', angleDeg === 180);
+    drawScene();
+    if (angleDeg === 180) {
+      evaluateSymmetryHint();
+    }
+  }
+
+  function setAngle(val) {
+    angleDeg = Number(val);
+    document.getElementById('degText').textContent = `${angleDeg}°`;
+    document.getElementById('rot180Btn').classList.toggle('active', angleDeg === 180);
+    drawScene();
+    if (angleDeg === 180) {
+      evaluateSymmetryHint();
+    }
+  }
+
+  // Sample symmetric pixel pairs around centerPt with stricter contrast weighting
+  function evaluateSymmetryHint() {
+    if (!img || !centerPt) return;
+    const off = document.createElement('canvas');
+    off.width = canvas.width;
+    off.height = canvas.height;
+    const octx = off.getContext('2d');
+    octx.drawImage(img, 0, 0, off.width, off.height);
+    const data = octx.getImageData(0, 0, off.width, off.height).data;
+
+    const maxR = Math.min(
+      centerPt.x,
+      centerPt.y,
+      off.width - centerPt.x,
+      off.height - centerPt.y,
+      135
+    );
+    if (maxR < 20) return;
+
+    let samples = 0;
+    let totalScore = 0;
+    for (let r = 12; r <= maxR; r += 6) {
+      for (let a = 0; a < 180; a += 8) {
+        const rad = (a * Math.PI) / 180;
+        const dx = Math.round(r * Math.cos(rad));
+        const dy = Math.round(r * Math.sin(rad));
+        const x1 = Math.round(centerPt.x + dx);
+        const y1 = Math.round(centerPt.y + dy);
+        const x2 = Math.round(centerPt.x - dx);
+        const y2 = Math.round(centerPt.y - dy);
+
+        const i1 = (y1 * off.width + x1) * 4;
+        const i2 = (y2 * off.width + x2) * 4;
+
+        const dR = Math.abs(data[i1] - data[i2]);
+        const dG = Math.abs(data[i1 + 1] - data[i2 + 1]);
+        const dB = Math.abs(data[i1 + 2] - data[i2 + 2]);
+        const maxChDiff = Math.max(dR, dG, dB);
+        const avgChDiff = (dR + dG + dB) / 3;
+
+        // Penalize mismatch sharply so non-symmetric objects score low
+        const combinedDiff = maxChDiff * 0.65 + avgChDiff * 0.35;
+        const rawMatch = Math.max(0, 1 - combinedDiff / 120);
+        const pairScore = Math.pow(rawMatch, 1.8);
+
+        totalScore += pairScore;
+        samples++;
+      }
+    }
+
+    const pct = samples > 0 ? Math.round((totalScore / samples) * 100) : 0;
+    document.getElementById('meterWrap').style.display = 'block';
+    document.getElementById('scoreLabel').textContent = `${pct}%`;
+    document.getElementById('meterFill').style.width = `${pct}%`;
+
+    const hintEl = document.getElementById('autoHintText');
+    if (pct >= 75) {
+      hintEl.innerHTML = `Gợi ý tham khảo: Các cặp điểm đối diện qua <b>O</b> khớp nhau khá cao (<b>${pct}%</b>). Hãy quan sát bằng mắt và bấm chọn kết luận bên dưới!`;
+    } else if (pct >= 45) {
+      hintEl.innerHTML = `Gợi ý tham khảo: Độ trùng khớp quanh <b>O</b> ở mức trung bình (<b>${pct}%</b>). Có thể do vật thể không có tâm đối xứng hoặc ảnh chụp hơi lệch tâm/nghiêng.`;
+    } else {
+      hintEl.innerHTML = `Gợi ý tham khảo: Độ trùng khớp quanh <b>O</b> khá thấp (<b>${pct}%</b>) — nhiều khả năng vật thể <b>không có tâm đối xứng</b> hoặc tâm <b>O</b> chưa đặt đúng.`;
+    }
+  }
+
+  function chooseVerdict(hasSymmetry) {
+    const btnYes = document.getElementById('btnYes');
+    const btnNo = document.getElementById('btnNo');
+    const box = document.getElementById('conclusionBox');
+
+    btnYes.classList.toggle('chosen', hasSymmetry);
+    btnNo.classList.toggle('chosen', !hasSymmetry);
+
+    if (hasSymmetry) {
+      box.className = 'conclusion-card has-sym';
+      box.innerHTML = `<b>✅ Kết luận:</b> Khi quay nửa vòng (<b>180°</b>) quanh điểm <b>O</b>, vật thể <b>chồng khít</b> lên vị trí ban đầu. Vậy vật thể này <b>CÓ TÂM ĐỐI XỨNG O</b>!`;
+    } else {
+      box.className = 'conclusion-card no-sym';
+      box.innerHTML = `<b>❌ Kết luận:</b> Khi quay nửa vòng (<b>180°</b>) quanh điểm <b>O</b>, vật thể <b>không chồng khít</b> lên vị trí ban đầu. Vậy vật thể này <b>KHÔNG CÓ TÂM ĐỐI XỨNG</b> (hoặc cần đặt lại đúng tâm O / chụp thẳng góc hơn).`;
+    }
+  }
+
+  function resetConclusionUI() {
+    document.getElementById('btnYes').classList.remove('chosen');
+    document.getElementById('btnNo').classList.remove('chosen');
+    document.getElementById('meterWrap').style.display = 'none';
+    document.getElementById('autoHintText').innerHTML =
+      'Đã đặt tâm <b>O</b>. Hãy nhấn <b>Quay 180° quanh O</b> để quan sát độ chồng khít và chọn kết luận.';
+    const box = document.getElementById('conclusionBox');
+    box.className = 'conclusion-card';
+    box.innerHTML =
+      '<b>Kết luận của em:</b> Chưa chọn kết luận. Sau khi xoay <b>180°</b>, em hãy đối chiếu hình quay với hình mờ ban đầu và chọn nút kết luận ở trên!';
+  }
+
+  function stopImageView() {
+    img = null;
+    centerPt = null;
+    angleDeg = 0;
+    placingCenter = false;
+    canvas.style.display = 'none';
+    document.getElementById('sliderBar').style.display = 'none';
+    document.getElementById('setCenterBtn').classList.remove('active');
+    document.getElementById('rot180Btn').classList.remove('active');
+  }
+
+  function clearAll() {
+    statusMsg.textContent = '';
+    stopCamera();
+    stopImageView();
+    document.getElementById('fileInput').value = '';
+    document.getElementById('emptyHint').style.display = 'block';
+    document.getElementById('meterWrap').style.display = 'none';
+    document.getElementById('autoHintText').innerHTML =
+      'Hãy tải ảnh vật thể, đặt tâm <b>O</b> và nhấn <b>Quay 180° quanh O</b> để quan sát độ chồng khít.';
+    const box = document.getElementById('conclusionBox');
+    box.className = 'conclusion-card';
+    box.innerHTML =
+      '<b>Kết luận của em:</b> Chưa chọn kết luận. Sau khi xoay <b>180°</b>, em hãy đối chiếu hình quay với hình mờ ban đầu và chọn nút kết luận ở trên!';
+  }
+
+  function drawScene() {
+    if (!img) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.save();
+    if (angleDeg !== 0) {
+      ctx.globalAlpha = 0.35;
+    }
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    ctx.restore();
+
+    if (centerPt && angleDeg !== 0) {
+      ctx.save();
+      ctx.translate(centerPt.x, centerPt.y);
+      ctx.rotate((angleDeg * Math.PI) / 180);
+      ctx.globalAlpha = 0.85;
+      ctx.drawImage(img, -centerPt.x, -centerPt.y, canvas.width, canvas.height);
+      ctx.restore();
+    }
+
+    if (centerPt) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(centerPt.x, centerPt.y, 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#e11d48';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      ctx.font = 'bold 18px Segoe UI, sans-serif';
+      ctx.fillStyle = '#e11d48';
+      ctx.fillText('O', centerPt.x + 12, centerPt.y - 8);
+      ctx.restore();
+    }
+  }
+</script>
+</body>
+</html>
