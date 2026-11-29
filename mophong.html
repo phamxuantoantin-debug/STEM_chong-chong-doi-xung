@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tương Tác Học Sinh - Khám Phá Tâm Đối Xứng Chong Chóng (4 & 8 Cánh)</title>
+<style>
+  :root {
+    --teal-dark: #004d40;
+    --teal-main: #00695c;
+    --teal-mid: #0d9488;
+    --teal-light: #e0f2f1;
+    --amber: #f59e0b;
+    --amber-dark: #b45309;
+    --rose: #e11d48;
+    --sky: #0284c7;
+    --navy: #0f172a;
+    --slate: #334155;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+  }
+
+  body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 20%, #ffffff 0%, #e6f7f5 55%, #ccf2ee 100%);
+    display: flex;
+    flex-direction: column;
+    color: var(--navy);
+  }
+
+  .top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 28px;
+    background: var(--teal-dark);
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .h-title {
+    font-size: clamp(20px, 2.2vw, 34px);
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+
+  .h-badge {
+    background: #fef3c7;
+    color: var(--amber-dark);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: clamp(15px, 1.5vw, 22px);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .main-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+    padding: 14px 28px 18px;
+  }
+
+  .stage-panel {
+    background: rgba(255, 255, 255, 0.96);
+    border: 3px solid var(--teal-mid);
+    border-radius: 20px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 10px 24px rgba(0, 77, 64, 0.1);
+    min-height: 0;
+  }
+
+  .mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .mode-btn {
+    padding: 8px 22px;
+    font-size: clamp(18px, 1.8vw, 28px);
+    font-weight: 800;
+    border-radius: 12px;
+    border: 2.5px solid var(--teal-mid);
+    background: #ffffff;
+    color: var(--teal-dark);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .mode-btn.active {
+    background: var(--teal-main);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 105, 92, 0.25);
+  }
+
+  .canvas-box {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  svg#pinwheelSvg {
+    width: 100%;
+    height: 100%;
+    max-width: 440px;
+    max-height: 440px;
+  }
+
+  @keyframes pulseCenter {
+    0% { r: 8; opacity: 1; }
+    50% { r: 12; opacity: 0.6; }
+    100% { r: 8; opacity: 1; }
+  }
+
+  .center-pulse {
+    animation: pulseCenter 2s infinite ease-in-out;
+  }
+
+  .angle-readout {
+    background: var(--teal-light);
+    border: 2px solid var(--teal-mid);
+    color: var(--teal-dark);
+    padding: 6px 20px;
+    border-radius: 999px;
+    font-size: clamp(18px, 1.8vw, 26px);
+    font-weight: 800;
+  }
+
+  .control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 18px;
+    padding: 14px 18px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+    border-left: 7px solid var(--teal-main);
+  }
+
+  .card.amber { border-left-color: var(--amber); }
+  .card.sky { border-left-color: var(--sky); }
+
+  .card-title {
+    font-size: clamp(18px, 1.7vw, 26px);
+    font-weight: 800;
+    color: var(--teal-dark);
+    margin-bottom: 10px;
+  }
+
+  .card.amber .card-title { color: var(--amber-dark); }
+  .card.sky .card-title { color: #0369a1; }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .act-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px 14px;
+    font-size: clamp(16px, 1.6vw, 24px);
+    font-weight: 800;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .act-btn:hover {
+    border-color: var(--teal-mid);
+    background: var(--teal-light);
+  }
+
+  .act-btn.on {
+    background: #fef3c7;
+    border-color: var(--amber);
+    color: var(--amber-dark);
+  }
+
+  .act-btn.primary {
+    background: var(--teal-main);
+    border-color: var(--teal-dark);
+    color: #ffffff;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--teal-main);
+    height: 11px;
+    cursor: pointer;
+  }
+
+  .check-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: clamp(18px, 1.7vw, 25px);
+    font-weight: 700;
+    line-height: 1.32;
+  }
+
+  .pill-ans {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 8px;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-header">
+    <div class="h-title">KHÁM PHÁ TÂM ĐỐI XỨNG TRÊN CHONG CHÓNG (4 CÁNH &amp; 8 CÁNH)</div>
+    <div class="h-badge">LỚP 6C • TƯƠNG TÁC TIVI</div>
+  </div>
+
+  <div class="main-grid">
+    <!-- Left Stage -->
+    <div class="stage-panel">
+      <div class="mode-bar">
+        <button class="mode-btn active" id="btn4" onclick="setBlades(4)">4 CÁNH (1 TỜ GIẤY VUÔNG)</button>
+        <button class="mode-btn" id="btn8" onclick="setBlades(8)">8 CÁNH (LỒNG 2 TỜ VUÔNG)</button>
+      </div>
+
+      <div class="canvas-box">
+        <svg id="pinwheelSvg" viewBox="-220 -220 440 440">
+          <!-- Reference circle -->
+          <circle cx="0" cy="0" r="165" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
+
+          <!-- Ghost original outline when rotated -->
+          <g id="ghostLayer" opacity="0.38"></g>
+
+          <!-- Rotating pinwheel -->
+          <g id="rotorGroup">
+            <g id="bladesLayer"></g>
+            <g id="foldLayer" style="display:none;"></g>
+            <g id="pairLayer" style="display:none;"></g>
+          </g>
+
+          <!-- Center O -->
+          <circle cx="0" cy="0" r="10" fill="#ffe4e6" class="center-pulse"/>
+          <circle cx="0" cy="0" r="6" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>
+          <text x="14" y="-10" font-size="24" font-weight="900" fill="#0f172a">O</text>
+        </svg>
+      </div>
+
+      <div class="angle-readout" id="angleReadout">Góc quay quanh tâm O: 0°</div>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="control-panel">
+      <div class="card">
+        <div class="card-title">1. Thao tác kiểm chứng tâm đối xứng</div>
+        <div class="btn-row">
+          <button class="act-btn" id="foldBtn" onclick="toggleFolds()">Nếp gấp chia 4 phần</button>
+          <button class="act-btn" id="pairBtn" onclick="togglePairs()">Cặp đối xứng qua O</button>
+        </div>
+        <div class="btn-row" style="margin-top: 10px;">
+          <button class="act-btn primary" onclick="rotateBy(180)">Quay nửa vòng (180°)</button>
+          <button class="act-btn" onclick="resetRotor()">Về vị trí 0°</button>
+        </div>
+        <div class="slider-row">
+          <span style="font-size: 20px; font-weight: 800;">0°</span>
+          <input type="range" id="angleSlider" min="0" max="360" value="0" oninput="onSlider(this.value)">
+          <span style="font-size: 20px; font-weight: 800;">360°</span>
+        </div>
+      </div>
+
+      <div class="card amber">
+        <div class="card-title">2. Kết luận</div>
+        <div class="check-box">
+          <div>• Cách tạo cánh: <span class="pill-ans" id="foldMethodText">Gấp 1 tờ vuông thành 4 phần bằng nhau</span></div>
+          <div>• Tâm đối xứng: <span class="pill-ans">Có tâm đối xứng O</span></div>
+          <div>• Quay 180° quanh O: <span class="pill-ans">Chồng khít vị trí ban đầu</span></div>
+        </div>
+      </div>
+
+      <div class="card sky">
+        <div class="card-title">3. Gợi ý thảo luận cho nhóm</div>
+        <div class="check-box" style="color: var(--slate);">
+          <div>Chạm nút <b>Quay nửa vòng (180°)</b> và quan sát các cặp cánh đối diện qua tâm <b>O</b> để giải thích vì sao chong chóng quay cân bằng!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  let bladesCount = 4;
+  let currentAngle = 0;
+  let showFolds = false;
+  let showPairs = false;
+
+  function buildWingPath(rOuter, angleDeg) {
+    const rad = (angleDeg * Math.PI) / 180;
+    const tipX = rOuter * Math.cos(rad);
+    const tipY = rOuter * Math.sin(rad);
+    const sideAngle = rad + (Math.PI / 4);
+    const sideX = (rOuter * 0.72) * Math.cos(sideAngle);
+    const sideY = (rOuter * 0.72) * Math.sin(sideAngle);
+    return `M 0,0 L ${tipX.toFixed(1)},${tipY.toFixed(1)} L ${sideX.toFixed(1)},${sideY.toFixed(1)} Z`;
+  }
+
+  function createPinwheelGroup(isGhost) {
+    const gOut = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    const step = 360 / bladesCount;
+    const rOuter = 155;
+
+    for (let i = 0; i < bladesCount; i++) {
+      const rot = i * step;
+      const wingG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      wingG.setAttribute('transform', `rotate(${rot})`);
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', buildWingPath(rOuter, -90));
+
+      if (isGhost) {
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#64748b');
+        path.setAttribute('stroke-width', '2.5');
+        path.setAttribute('stroke-dasharray', '6,5');
+      } else {
+        let fillColor = '#0d9488';
+        let strokeColor = '#0f766e';
+        if (bladesCount === 4) {
+          fillColor = i % 2 === 0 ? '#0d9488' : '#14b8a6';
+          strokeColor = '#0f766e';
+        } else {
+          // Layer 1 (even index) & Layer 2 (odd index) from 2 square sheets
+          fillColor = i % 2 === 0 ? '#0284c7' : '#e11d48';
+          strokeColor = i % 2 === 0 ? '#0369a1' : '#be123c';
+        }
+        path.setAttribute('fill', fillColor);
+        path.setAttribute('stroke', strokeColor);
+        path.setAttribute('stroke-width', '2.5');
+      }
+
+      wingG.appendChild(path);
+
+      if (!isGhost && i === 0) {
+        const rad = (-90 * Math.PI) / 180;
+        const tipX = rOuter * Math.cos(rad);
+        const tipY = rOuter * Math.sin(rad);
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', tipX.toFixed(1));
+        dot.setAttribute('cy', tipY.toFixed(1));
+        dot.setAttribute('r', '7');
+        dot.setAttribute('fill', '#fef08a');
+        dot.setAttribute('stroke', '#0f172a');
+        dot.setAttribute('stroke-width', '2');
+        wingG.appendChild(dot);
+      }
+
+      gOut.appendChild(wingG);
+    }
+    return gOut;
+  }
+
+  function renderShape() {
+    const bladesLayer = document.getElementById('bladesLayer');
+    const ghostLayer = document.getElementById('ghostLayer');
+    const foldLayer = document.getElementById('foldLayer');
+    const pairLayer = document.getElementById('pairLayer');
+
+    bladesLayer.innerHTML = '';
+    ghostLayer.innerHTML = '';
+    foldLayer.innerHTML = '';
+    pairLayer.innerHTML = '';
+
+    ghostLayer.appendChild(createPinwheelGroup(true));
+    bladesLayer.appendChild(createPinwheelGroup(false));
+
+    // Initial square fold lines (dividing each square sheet into 4 equal parts)
+    const sq1 = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    sq1.setAttribute('x', '-110');
+    sq1.setAttribute('y', '-110');
+    sq1.setAttribute('width', '220');
+    sq1.setAttribute('height', '220');
+    sq1.setAttribute('fill', 'none');
+    sq1.setAttribute('stroke', '#0f172a');
+    sq1.setAttribute('stroke-width', '2');
+    sq1.setAttribute('stroke-dasharray', '6,5');
+    foldLayer.appendChild(sq1);
+
+    const d1 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    d1.setAttribute('x1', '-110'); d1.setAttribute('y1', '-110');
+    d1.setAttribute('x2', '110'); d1.setAttribute('y2', '110');
+    d1.setAttribute('stroke', '#b45309'); d1.setAttribute('stroke-width', '2.5');
+    d1.setAttribute('stroke-dasharray', '5,4');
+    foldLayer.appendChild(d1);
+
+    const d2 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    d2.setAttribute('x1', '110'); d2.setAttribute('y1', '-110');
+    d2.setAttribute('x2', '-110'); d2.setAttribute('y2', '110');
+    d2.setAttribute('stroke', '#b45309'); d2.setAttribute('stroke-width', '2.5');
+    d2.setAttribute('stroke-dasharray', '5,4');
+    foldLayer.appendChild(d2);
+
+    if (bladesCount === 8) {
+      const sq2 = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      sq2.setAttribute('x', '-110');
+      sq2.setAttribute('y', '-110');
+      sq2.setAttribute('width', '220');
+      sq2.setAttribute('height', '220');
+      sq2.setAttribute('fill', 'none');
+      sq2.setAttribute('stroke', '#e11d48');
+      sq2.setAttribute('stroke-width', '2');
+      sq2.setAttribute('stroke-dasharray', '6,5');
+      sq2.setAttribute('transform', 'rotate(45)');
+      foldLayer.appendChild(sq2);
+    }
+
+    // Opposite pairs through O
+    const step = 360 / bladesCount;
+    const half = bladesCount / 2;
+    const pairColors = ['#f59e0b', '#0f172a', '#059669', '#7c3aed'];
+    for (let p = 0; p < half; p++) {
+      const deg = p * step - 67.5;
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', '-115');
+      line.setAttribute('y1', '0');
+      line.setAttribute('x2', '115');
+      line.setAttribute('y2', '0');
+      line.setAttribute('stroke', pairColors[p % pairColors.length]);
+      line.setAttribute('stroke-width', '3');
+      line.setAttribute('stroke-dasharray', '4,3');
+      line.setAttribute('transform', `rotate(${deg})`);
+      pairLayer.appendChild(line);
+    }
+
+    document.getElementById('foldMethodText').textContent =
+      bladesCount === 4
+        ? 'Gấp 1 tờ vuông thành 4 phần bằng nhau'
+        : 'Lồng ghép 2 tờ vuông (mỗi tờ 4 phần bằng nhau)';
+    updateTransform();
+  }
+
+  function updateTransform() {
+    const rotor = document.getElementById('rotorGroup');
+    rotor.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+    rotor.setAttribute('transform', `rotate(${currentAngle})`);
+    document.getElementById('angleReadout').textContent = `Góc quay quanh tâm O: ${currentAngle}°`;
+    document.getElementById('angleSlider').value = currentAngle % 360;
+  }
+
+  function setBlades(n) {
+    bladesCount = n;
+    document.getElementById('btn4').classList.toggle('active', n === 4);
+    document.getElementById('btn8').classList.toggle('active', n === 8);
+    currentAngle = 0;
+    renderShape();
+  }
+
+  function toggleFolds() {
+    showFolds = !showFolds;
+    document.getElementById('foldBtn').classList.toggle('on', showFolds);
+    document.getElementById('foldLayer').style.display = showFolds ? 'inline' : 'none';
+  }
+
+  function togglePairs() {
+    showPairs = !showPairs;
+    document.getElementById('pairBtn').classList.toggle('on', showPairs);
+    document.getElementById('pairLayer').style.display = showPairs ? 'inline' : 'none';
+  }
+
+  function rotateBy(delta) {
+    currentAngle += delta;
+    updateTransform();
+  }
+
+  function resetRotor() {
+    currentAngle = 0;
+    updateTransform();
+  }
+
+  function onSlider(val) {
+    currentAngle = Number(val);
+    const rotor = document.getElementById('rotorGroup');
+    rotor.style.transition = 'none';
+    rotor.setAttribute('transform', `rotate(${currentAngle})`);
+    document.getElementById('angleReadout').textContent = `Góc quay quanh tâm O: ${currentAngle}°`;
+  }
+
+  renderShape();
+</script>
+</body>
+</html>
